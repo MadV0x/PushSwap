@@ -13,7 +13,7 @@ typedef struct s_stack
 t_stack	stack_create();
 void	stack_destroy();
 void	stack_push(t_stack *stack, int value);
-int	stack_pop(t_stack *stack);
+int		stack_pop(t_stack *stack);
 size_t	stack_len(t_stack *stack);
 
 #endif

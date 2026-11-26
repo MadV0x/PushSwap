@@ -3,37 +3,46 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+         #
+#    By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/03 07:48:58 by ahamdi-c          #+#    #+#              #
-#    Updated: 2026/11/03 16:57:00 by ahamdi-c         ###   ########lyon.fr    #
+#    Updated: 2026/11/26 13:34:02 by artmeuni         ###   ########lyon.fr    #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = push_swap
-CC = cc
-LD = cc
-CFLAGS = -Wall -Wextra -Werror
-LDFLAGS =
-SRCS = main.c stack.h stack.c
-SRCS +=
-HEADER =
-OBJS = $(SRCS:%.c=%.o)
+NAME		= push_swap.a
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror
 
-.PHONY: all clean fclean re
+SRCS		= push_swap.c
+OBJ			= $(SRCS:.c=.o)
+
+LIBFT_DIR	= Libft
+LIBFT_SRCS	= $(LIBFT_DIR)/ft_putchar_fd.c \
+			  $(LIBFT_DIR)/ft_putstr_fd.c \
+			  $(LIBFT_DIR)/ft_strlen.c
+
+LIBFT_OBJ	= $(LIBFT_SRCS:.c=.o)
+
+INC			= -I. -I$(LIBFT_DIR)
 
 all: $(NAME)
 
+%.o: %.c push_swap.h
+	$(CC) $(CFLAGS) $(INC) -c $< -o $@
+
+$(LIBFT_DIR)/%.o: $(LIBFT_DIR)/%.c
+	$(CC) $(CFLAGS) $(INC) -c $< -o $@
+
+$(NAME): $(OBJ) $(LIBFT_OBJ)
+	ar rcs $(NAME) $(OBJ) $(LIBFT_OBJ)
+
 clean:
-	rm -rf $(OBJS)
+	rm -f $(OBJ) $(LIBFT_OBJ)
 
 fclean: clean
-	rm -rf $(NAME)
+	rm -f $(NAME)
 
 re: fclean all
 
-$(NAME): $(OBJS)
-	$(LD) $(CFLAGS) -o $@ $^ $(LDFLAGS)
-
-%.o: %.c $(HEADER)
-	$(CC) $(CFLAGS) -c $< -o $@
+.PHONY: all clean fclean re
