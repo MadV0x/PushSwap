@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:47:02 by artmeuni          #+#    #+#             */
-/*   Updated: 2026/11/26 15:48:53 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/26 17:46:08 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,8 @@ void	*swap(t_stack *stack)
 
 	if (stack->top <= 0)
 		return ;
-	top = peek(stack);
-	pop(stack);
-	bottom = peek(stack);
-	pop(stack);
+	top = pop(stack);
+	bottom = pop(stack);
 	push(stack, top);
 	push(stack, bottom);
 	return ;
@@ -70,6 +68,12 @@ void	*rotate(t_stack *stack)
 		list[i] = pop(stack);
 		i++;
 	}
+	push(stack, list[0]);
+	while (i > 0)
+	{
+		push(stack, list[i]);
+		i--;
+	}
 }
 
 void	rr(t_stack *stack_a, t_stack *stack_b)
@@ -78,4 +82,32 @@ void	rr(t_stack *stack_a, t_stack *stack_b)
 	rotate(stack_b);
 }
 
+void	*reverse_rotate(t_stack *stack)
+{
+	unsigned char	*list[stack->top];
+	int				top;
+	int				i;
 
+	top = stack->top;
+	if (top <= 0)
+		return ;
+	push(stack, peek(stack));
+	i = 0;
+	while (i < top)
+	{
+		list[i] = pop(stack);
+		i++;
+	}
+	while (i > 0)
+	{
+		push(stack, list[i - 1]);
+		i--;
+	}
+	push(stack, list[top]);
+}
+
+void	rrr(t_stack *stack_a, t_stack *stack_b)
+{
+	reverse_rotate(stack_a);
+	reverse_rotate(stack_b);
+}
