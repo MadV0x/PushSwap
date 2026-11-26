@@ -1,8 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/26 16:56:51 by ahamdi-c          #+#    #+#             */
+/*   Updated: 2026/11/26 16:56:53 by ahamdi-c         ###   ########lyon.fr   */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "stack.h"
 #include <stddef.h>
 #include <stdlib.h>
 
-t_stack	*stack_create()
+t_stack	*stack_create(void)
 {
 	t_stack	*ret;
 	size_t	default_cap;

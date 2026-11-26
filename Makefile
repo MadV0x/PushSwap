@@ -10,10 +10,15 @@
 #                                                                              #
 # **************************************************************************** #
 
-NAME		= push_swap.a
-CC			= cc
-CFLAGS		= -Wall -Wextra -Werror
-
+NAME = push_swap
+CC = cc
+LD = cc
+CFLAGS = -Wall -Wextra -Werror
+LDFLAGS =
+SRCS = main.c stack.c operations.c config.c
+SRCS +=
+HEADER = stack.h operations.h config.h
+OBJS = $(SRCS:%.c=%.o)
 SRCS		= push_swap.c
 OBJ			= $(SRCS:.c=.o)
 
