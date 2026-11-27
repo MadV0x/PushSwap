@@ -42,7 +42,7 @@ void	stack_destroy(t_stack *stack)
 
 int	stack_push(t_stack *stack, int value)
 {
-	int	*new_data;
+	int		*new_data;
 	size_t	idx;
 
 	if (stack->_len == stack->_cap)
@@ -74,4 +74,3 @@ size_t	stack_len(t_stack *stack)
 {
 	return (stack->_len);
 }
-

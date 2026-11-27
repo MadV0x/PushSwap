@@ -14,38 +14,45 @@
 #include "stack.h"
 #include "config.h"
 
-
 /*
-* Internal for sa and sb operations.
+* Internal for sa, sb and ss operations.
 */
-static void	swap(t_stack *stack)
+static int	swap(t_stack *stack)
 {
 	int	a;
 	int	b;
 
 	if (stack_len(stack) < 2)
-		return ;
+		return (-1);
 	a = stack_pop(stack);
 	b = stack_pop(stack);
 	stack_push(stack, a);
 	stack_push(stack, b);
+	return (0);
 }
 
 void	sa(t_stack *stack, t_config *config)
 {
-	swap(stack);
+	if (swap(stack) == -1)
+		return ;
 	conf_add_op(config, "sa");
 }
 
 void	sb(t_stack *stack, t_config *config)
 {
-	swap(stack);
+	if (swap(stack) == -1)
+		return ;
 	conf_add_op(config, "sb");
 }
 
 void	ss(t_stack *stack_a, t_stack *stack_b, t_config *config)
 {
-	sa(stack_a, config);
-	sb(stack_b, config);
+	int	ret_a;
+	int	ret_b;
+
+	ret_a = swap(stack_a);
+	ret_b = swap(stack_b);
+	if (ret_a == -1 && ret_b == -1)
+		return ;
 	conf_add_op(config, "ss");
 }

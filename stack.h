@@ -17,7 +17,7 @@
 
 typedef struct s_stack
 {
-	int	*_data;
+	int		*_data;
 	size_t	_len;
 	size_t	_cap;
 }	t_stack;
@@ -32,13 +32,13 @@ void	stack_destroy(t_stack *stack);
 * risk of crashing.
 * Success is marked by the return value '0'.
 */
-int	stack_push(t_stack *stack, int value);
+int		stack_push(t_stack *stack, int value);
 
 /*
 * It assumed that you have call 'stack_len' prior
 * and that is has returned a value greater than zero.
 */
-int	stack_pop(t_stack *stack);
+int		stack_pop(t_stack *stack);
 size_t	stack_len(t_stack *stack);
 
 #endif
