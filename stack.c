@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "stack.h"
-#include <stddef.h>
 #include <stdlib.h>
 
 t_stack	*stack_create(void)
@@ -70,7 +69,7 @@ int	stack_pop(t_stack *stack)
 	return (stack->_data[stack->_len]);
 }
 
-size_t	stack_len(t_stack *stack)
+size_t	stack_len(t_stack const *stack)
 {
 	return (stack->_len);
 }

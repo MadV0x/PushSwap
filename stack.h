@@ -39,6 +39,26 @@ int		stack_push(t_stack *stack, int value);
 * and that is has returned a value greater than zero.
 */
 int		stack_pop(t_stack *stack);
-size_t	stack_len(t_stack *stack);
+
+/*
+* Return the number of element in the stack.
+* zero implies an empty stack.
+*/
+size_t	stack_len(t_stack const *stack);
+
+/*
+* Checks element one pair at a time and return true (1) if
+* the left side is smaller or equal than the right side
+* for each pair. Otherwise, it return false (0).
+*/
+int	stack_is_sorted_asc(t_stack const *stack);
+
+/*
+* Give constant access to any internal element of the stack.
+* The function perfoms a bound-check and exit the program
+* in the case of a violation. This is a developer error
+* handling mechanism, not a user one !
+*/
+int	stack_at(t_stack const *stack, size_t idx);
 
 #endif

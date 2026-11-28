@@ -16,7 +16,8 @@ LD = cc
 CFLAGS = -Wall -Wextra -Werror
 LDFLAGS =
 SRCS = main.c stack.c operations_swap.c operations_push.c operations_rotate.c config.c
-SRCS += operations_reverse_rotate.c
+SRCS += operations_reverse_rotate.c sort_bubble.c stack_extra.c read_input.c
+SRCS += read_input.h
 HEADER = stack.h operations.h config.h
 OBJS = $(SRCS:%.c=%.o)
 SRCS		= push_swap.c

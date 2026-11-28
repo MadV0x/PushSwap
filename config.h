@@ -13,10 +13,15 @@
 #ifndef CONFIG_H
 # define CONFIG_H
 
+# include <stddef.h>
+
 typedef	struct	s_config
 {
+	size_t	*_counters;
 }	t_config;
 
 void	conf_add_op(t_config *config, char const *op_code);
 
+t_config	*conf_create();
+void	conf_destroy(t_config *config);
 #endif
