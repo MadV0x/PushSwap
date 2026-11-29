@@ -5,12 +5,12 @@ int	stack_is_sorted_asc(t_stack const *stack)
 {
 	size_t	idx;
 
-	idx = 0;
-	while (idx < (stack_len(stack) - 1))
+	idx = stack_len(stack) - 1;
+	while (idx > 0)
 	{
-		if (stack->_data[idx] > stack->_data[idx + 1])
+		if (stack->_data[idx] > stack->_data[idx - 1])
 			return (0);
-		idx += 1;
+		idx -= 1;
 	}
 	return (1);
 }

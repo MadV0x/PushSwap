@@ -10,27 +10,19 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "config.h"
-#include "read_input.h"
-#include "stack.h"
+#include "input.h"
+#include "sort.h"
 
 int	main(int argc, char *argv[])
 {
-	t_config	*config;
-	t_stack	*stack_a;
-	t_stack	*stack_b;
+	t_input	*input;
 
-	config = read_input(&stack_a, argc, argv);
-	if (!config)
+	if (argc == 1)
+		return (0);
+	input = input_parse(argc - 1, argv + 1);
+	if (!input)
 		return (1);
-	stack_b = stack_create();
-	if (!stack_b)
-	{
-		stack_destroy(stack_b);
-		conf_destroy(config);
-		return (1);
-	}
-	stack_destroy(stack_a);
-	conf_destroy(config);
+	sort_bubble(input->stack_a, input->stack_b, input->_config);
+	input_destroy(input);
 	return (0);
 }

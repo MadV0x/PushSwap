@@ -6,7 +6,7 @@
 static void	swap_if_needed(t_stack *stack, t_config *config)
 {
 	if (stack_at(stack, stack_len(stack) - 1)
-		< stack_at(stack, stack_len(stack) - 2))
+		> stack_at(stack, stack_len(stack) - 2))
 		sa(stack, config);
 }
 
@@ -20,6 +20,8 @@ void	sort_bubble(t_stack *stack_a, t_stack *stack_b, t_config *config)
 		while (stack_len(stack_a) > 1)
 		{
 			swap_if_needed(stack_a, config);
+			if (stack_len(stack_a) == 2)
+				break ;
 			pb(stack_a, stack_b, config);
 		}
 		while (stack_len(stack_b) > 0)

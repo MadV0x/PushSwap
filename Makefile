@@ -13,38 +13,19 @@
 NAME = push_swap
 CC = cc
 LD = cc
-CFLAGS = -Wall -Wextra -Werror
-LDFLAGS =
+LIBFT_DIR = ./libft
+CFLAGS = -Wall -Wextra -Werror -I$(LIBFT_DIR)
+LDFLAGS = -L$(LIBFT_DIR) -lft
 SRCS = main.c stack.c operations_swap.c operations_push.c operations_rotate.c config.c
-SRCS += operations_reverse_rotate.c sort_bubble.c stack_extra.c read_input.c
-SRCS += read_input.h
-HEADER = stack.h operations.h config.h
+SRCS += operations_reverse_rotate.c sort_bubble.c stack_extra.c input.c
+SRCS += input_validate.c
+HEADER = stack.h operations.h config.h input.h
 OBJS = $(SRCS:%.c=%.o)
-SRCS		= push_swap.c
-OBJ			= $(SRCS:.c=.o)
-
-LIBFT_DIR	= Libft
-LIBFT_SRCS	= $(LIBFT_DIR)/ft_putchar_fd.c \
-			  $(LIBFT_DIR)/ft_putstr_fd.c \
-			  $(LIBFT_DIR)/ft_strlen.c
-
-LIBFT_OBJ	= $(LIBFT_SRCS:.c=.o)
-
-INC			= -I. -I$(LIBFT_DIR)
 
 all: $(NAME)
 
-%.o: %.c push_swap.h
-	$(CC) $(CFLAGS) $(INC) -c $< -o $@
-
-$(LIBFT_DIR)/%.o: $(LIBFT_DIR)/%.c
-	$(CC) $(CFLAGS) $(INC) -c $< -o $@
-
-$(NAME): $(OBJ) $(LIBFT_OBJ)
-	ar rcs $(NAME) $(OBJ) $(LIBFT_OBJ)
-
 clean:
-	rm -f $(OBJ) $(LIBFT_OBJ)
+	rm -f $(OBJS)
 
 fclean: clean
 	rm -f $(NAME)
@@ -52,3 +33,10 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+
+$(NAME): $(OBJS)
+	env --chdir=$(LIBFT_DIR) make
+	$(LD) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+%.o: %.c $(HEADER)
+	$(CC) $(CFLAGS) -c $< -o $@

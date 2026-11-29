@@ -11,13 +11,14 @@
 /* ************************************************************************** */
 
 #include "config.h"
+#include "libft.h"
 #include <stddef.h>
 #include <stdlib.h>
 
 void	conf_add_op(t_config *config, char const *op_code)
 {
 	(void)config;
-	(void)op_code;
+	ft_putendl_fd((char*)op_code, 1);
 }
 
 t_config	*conf_create()
