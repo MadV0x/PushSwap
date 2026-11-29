@@ -18,10 +18,10 @@
 void	conf_add_op(t_config *config, char const *op_code)
 {
 	(void)config;
-	ft_putendl_fd((char*)op_code, 1);
+	ft_putendl_fd((char *)op_code, 1);
 }
 
-t_config	*conf_create()
+t_config	*conf_create(void)
 {
 	t_config	*ret;
 

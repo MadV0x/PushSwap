@@ -51,7 +51,7 @@ size_t	stack_len(t_stack const *stack);
 * the left side is smaller or equal than the right side
 * for each pair. Otherwise, it return false (0).
 */
-int	stack_is_sorted_asc(t_stack const *stack);
+int		stack_is_sorted_asc(t_stack const *stack);
 
 /*
 * Give constant access to any internal element of the stack.
@@ -59,6 +59,6 @@ int	stack_is_sorted_asc(t_stack const *stack);
 * in the case of a violation. This is a developer error
 * handling mechanism, not a user one !
 */
-int	stack_at(t_stack const *stack, size_t idx);
+int		stack_at(t_stack const *stack, size_t idx);
 
 #endif

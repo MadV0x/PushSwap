@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   input.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 19:08:05 by ahamdi-c          #+#    #+#             */
+/*   Updated: 2026/11/29 19:08:07 by ahamdi-c         ###   ########lyon.fr   */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "input.h"
 #include "config.h"
 #include "stack.h"
@@ -7,8 +19,8 @@
 t_input	*input_parse(int argc, char *argv[])
 {
 	t_input	*ret;
-	int	idx;
-	int	err;
+	int		idx;
+	int		err;
 
 	ret = input_create();
 	if (!ret)
@@ -20,7 +32,7 @@ t_input	*input_parse(int argc, char *argv[])
 		if (ft_strncmp(argv[idx + 1], "--", 2) == 0)
 			err = input_flag(ret, argv[idx + 1]);
 		else
-		 	err = input_numbers(ret, argv[idx + 1]);
+			err = input_numbers(ret, argv[idx + 1]);
 	}
 	if (err == -1)
 	{
@@ -30,7 +42,7 @@ t_input	*input_parse(int argc, char *argv[])
 	return (ret);
 }
 
-t_input	*input_create()
+t_input	*input_create(void)
 {
 	t_input	*ret;
 
@@ -55,7 +67,6 @@ void	input_destroy(t_input *input)
 	stack_destroy(input->stack_b);
 	free(input);
 }
-
 
 int	input_flag(t_input *input, char const *str)
 {

@@ -15,7 +15,7 @@
 static int	rrotate(t_stack *stack)
 {
 	t_stack	*tmp;
-	int	last;
+	int		last;
 
 	if (stack_len(stack) < 2)
 		return (-1);
