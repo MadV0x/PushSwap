@@ -12,16 +12,17 @@
 
 #include "input.h"
 #include "sort.h"
+#include "error_handling.h"
 
 int	main(int argc, char *argv[])
 {
 	t_input	*input;
 
 	if (argc == 1)
-		return (0);
+		return (error_handling());
 	input = input_parse(argc - 1, argv + 1);
 	if (!input)
-		return (1);
+		return (error_handling());
 	sort_bubble(input->stack_a, input->stack_b, input->_config);
 	input_destroy(input);
 	return (0);
