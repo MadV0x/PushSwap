@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:06:33 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 17:46:05 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 19:46:00 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	main(int argc, char *argv[])
 	if (input->_config->algo == 2)
 		sort_chunk(input->stack_a, input->stack_b, input->_config);
 	if (input->_config->algo == 3)
-		sort_chunk(input->stack_a, input->stack_b, input->_config);
+		sort_radix(input->stack_a, input->stack_b, input->_config);
 	if (input->_config->algo == 4 || input->_config->algo == 0)
 		sort_chunk(input->stack_a, input->stack_b, input->_config);
 	input_destroy(input);

@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:06:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 17:48:48 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 19:42:29 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ int	input_flag(t_input *input, char const *str)
 {
 	if (ft_strncmp(str, "--bench", 8) == 0)
 	{
-		if(input->_config->is_bench == 0)
+		if (input->_config->is_bench == 0)
 			input->_config->is_bench = 1;
 		else
 			return (-1);

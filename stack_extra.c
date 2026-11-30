@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_extra.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:07:10 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/29 19:07:12 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 18:50:04 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ int	stack_is_sorted_asc(t_stack const *stack)
 int	stack_at(t_stack const *stack, size_t idx)
 {
 	if (idx >= stack_len(stack))
-		exit(-10);
+		exit (-10);
 	return (stack->_data[idx]);
 }
 

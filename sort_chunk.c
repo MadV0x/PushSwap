@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:28:16 by artmeuni          #+#    #+#             */
-/*   Updated: 2026/11/30 17:18:06 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 19:09:06 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 
 static unsigned long	find_max_index(t_stack *b)
 {
-	size_t	i;
-	size_t	max_idx;
+	unsigned long	i;
+	unsigned long	max_idx;
 
 	i = 0;
 	max_idx = 0;
@@ -32,8 +32,8 @@ static unsigned long	find_max_index(t_stack *b)
 
 static void	push_chunks_to_b(t_stack *a, t_stack *b, t_config *cfg, int range)
 {
-	size_t	i;
-	size_t	top_val;
+	unsigned long	i;
+	unsigned long	top_val;
 
 	i = 0;
 	while (stack_len(a) > 0)
@@ -57,8 +57,8 @@ static void	push_chunks_to_b(t_stack *a, t_stack *b, t_config *cfg, int range)
 
 void	sort_chunk(t_stack *a, t_stack *b, t_config *cfg)
 {
-	size_t	range;
-	size_t	max_idx;
+	unsigned long	range;
+	unsigned long	max_idx;
 
 	if (stack_len(a) <= 100)
 		range = 15;
