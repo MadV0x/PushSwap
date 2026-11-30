@@ -77,8 +77,19 @@ int	input_flag(t_input *input, char const *str)
 
 int	input_numbers(t_input *input, char const *str)
 {
-	if (! input_validate_nbr(str))
-		return (-1);
-	stack_push(input->stack_a, ft_atoi(str));
+	// pseudo-code
+	// split isspace as delimiter
+	// if validation fails return -1
+	//
+	// REMenber to go backward
+	//
+	// while err != -1 and a number remain
+	// 	err = imput_one_number(input, nbr_as_str)
+	// 
+	// outside the while :
+	// if err == -1
+	// 	return -1
+	// otherwise
+	// return 0
 	return (0);
 }
