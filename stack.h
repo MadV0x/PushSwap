@@ -61,4 +61,9 @@ int		stack_is_sorted_asc(t_stack const *stack);
 */
 int		stack_at(t_stack const *stack, size_t idx);
 
+/*
+* Return 1 if 'value' is in the stack, 0 ortherwise.
+*/
+int		stack_contains(t_stack const *stack, int value);
+
 #endif

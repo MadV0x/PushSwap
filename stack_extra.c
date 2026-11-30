@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "stack.h"
+#include <stddef.h>
 #include <stdlib.h>
 
 int	stack_is_sorted_asc(t_stack const *stack)
@@ -32,4 +33,18 @@ int	stack_at(t_stack const *stack, size_t idx)
 	if (idx >= stack_len(stack))
 		exit(-10);
 	return (stack->_data[idx]);
+}
+
+int		stack_contains(t_stack const *stack, int value)
+{
+	size_t	idx;
+
+	idx = 0;
+	while (idx < stack_len(stack))
+	{
+		if (stack->_data[idx] == value)
+			return (1);
+		idx += 1;
+	}
+	return (0);
 }

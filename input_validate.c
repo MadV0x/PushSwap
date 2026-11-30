@@ -12,6 +12,7 @@
 
 #include "input.h"
 #include "libft.h"
+#include "stack.h"
 
 /* the string should contains exclusively
 * a nbr that can be handled by the ft_atoi
@@ -49,6 +50,8 @@ int	input_one_number(t_input *input, char const *str)
 		return (-1);
 	nbr = ft_atoi(str);
 	if ((nbr > 2147483647) || (nbr < -2147483648))
+		return (-1);
+	if (stack_contains(input->stack_a, nbr))
 		return (-1);
 	stack_push(input->stack_a, nbr);
 	return (0);
