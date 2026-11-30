@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   input.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:08:05 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/29 19:08:07 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 13:12:44 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,19 +77,26 @@ int	input_flag(t_input *input, char const *str)
 
 int	input_numbers(t_input *input, char const *str)
 {
-	// pseudo-code
-	// split isspace as delimiter
-	// if validation fails return -1
-	//
-	// REMenber to go backward
-	//
-	// while err != -1 and a number remain
-	// 	err = imput_one_number(input, nbr_as_str)
-	// 
-	// outside the while :
-	// if err == -1
-	// 	return -1
-	// otherwise
-	// return 0
+	char	**res;
+	int		err;
+	int		i;
+
+	res = ft_split(str, ' ');
+	if (!res)
+		return (-1);
+	i = 0;
+	while (res[i])
+		i++;
+	err = 0;
+	i -= 1;
+	while (i >= 0 && err != -1)
+	{
+		err = input_one_number(input, res[i]);
+		free(res[i]);
+		i--;
+	}
+	free(res);
+	if (err == -1)
+		return (-1);
 	return (0);
 }

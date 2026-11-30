@@ -13,6 +13,7 @@ Compilation instructions are straightforward, just add these files to your proje
 
 
 ## Resources
+https://www.geeksforgeeks.org/dsa/introduction-to-sorting-algorithm/
 
 
 ### AI usage

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   input.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:06:37 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/29 19:06:40 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 13:04:14 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,5 +32,6 @@ int		input_flag(t_input *input, char const *str);
 int		input_numbers(t_input *input, char const *str);
 
 int		input_validate_nbr(char const *str);
+int		input_one_number(t_input *input, char const *str);
 
 #endif
