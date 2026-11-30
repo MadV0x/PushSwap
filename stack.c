@@ -35,6 +35,8 @@ t_stack	*stack_create(void)
 
 void	stack_destroy(t_stack *stack)
 {
+	if (!stack)
+		return ;
 	free(stack->_data);
 	free(stack);
 }

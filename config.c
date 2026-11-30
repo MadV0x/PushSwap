@@ -69,6 +69,8 @@ t_config	*conf_create(void)
 
 void	conf_destroy(t_config *config)
 {
+	if (!config)
+		return ;
 	free(config->_counters);
 	free(config->disorder);
 	free(config);
