@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 19:08:37 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 19:08:39 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 21:26:56 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,11 @@
 #include "config.h"
 #include "libft.h"
 
-static void	print_disorder()
+static void	print_disorder(t_config *cfg)
 {
-	ft_putendl_fd("[bench] disorder: <VALUE>%", 2);
+	ft_putstr_fd("[bench] disorder: ", 2);
+	ft_putstr_fd(cfg->disorder, 2);
+	ft_putstr_fd("%\n", 2);
 }
 
 static void	print_strategy(int algo)
@@ -42,7 +44,7 @@ void	print_bench(t_config *cfg)
 {
 	if (! cfg->is_bench)
 		return ;
-	print_disorder();
+	print_disorder(cfg);
 	print_strategy(cfg->algo);
 	print_total_ops(cfg);
 	ft_putstr_fd("[bench] ", 2);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:07:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/27 13:07:21 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 21:18:49 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,12 +63,14 @@ t_config	*conf_create(void)
 		free(ret);
 		return (0);
 	}
+	ret->disorder = 0;
 	return (ret);
 }
 
 void	conf_destroy(t_config *config)
 {
 	free(config->_counters);
+	free(config->disorder);
 	free(config);
 }
 

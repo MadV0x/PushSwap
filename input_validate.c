@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:06:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 19:42:29 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 21:28:27 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,8 @@ int	input_flag(t_input *input, char const *str)
 		input->_config->algo = 3;
 	else if (ft_strncmp(str, "--adaptive", 11) == 0)
 		input->_config->algo = 4;
+	else
+		return (-1);
 	return (0);
 }
 

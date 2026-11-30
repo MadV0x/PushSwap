@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:08:05 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 17:34:14 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 21:23:51 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "config.h"
 #include "stack.h"
 #include "split_extra.h"
+#include "sort.h"
 #include "libft.h"
 #include <stdlib.h>
 
@@ -40,6 +41,7 @@ t_input	*input_parse(int argc, char *argv[])
 		input_destroy(ret);
 		return (0);
 	}
+	ret->_config->disorder = compute_disorder(ret->stack_a);
 	return (ret);
 }
 
