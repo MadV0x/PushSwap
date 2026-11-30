@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:06:17 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/27 13:06:19 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 17:32:06 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@
 typedef struct s_config
 {
 	size_t	*_counters;
+	int		is_bench;
+	int		algo;
 }	t_config;
 
 void		conf_add_op(t_config *config, char const *op_code);

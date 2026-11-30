@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:08:05 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 13:12:44 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 17:34:14 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,13 +69,6 @@ void	input_destroy(t_input *input)
 	stack_destroy(input->stack_a);
 	stack_destroy(input->stack_b);
 	free(input);
-}
-
-int	input_flag(t_input *input, char const *str)
-{
-	(void)input;
-	(void)str;
-	return (-1);
 }
 
 int	input_numbers(t_input *input, char const *str)

@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:06:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 13:33:47 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 17:48:48 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,29 @@
 #include "libft.h"
 #include "stack.h"
 
-/* the string should contains exclusively
-* a nbr that can be handled by the ft_atoi
-* function. Therefore it should reject
-* string containg a nbr bigger than INT_MAX
-* or smaller than INT_MIN.
-* string containing anything else than
-* 	- digits
-* 	- minus sign: one and at the begining only,
-* 	- plus sign: one and at the begining only,
-*/
+int	input_flag(t_input *input, char const *str)
+{
+	if (ft_strncmp(str, "--bench", 8) == 0)
+	{
+		if(input->_config->is_bench == 0)
+			input->_config->is_bench = 1;
+		else
+			return (-1);
+		return (0);
+	}
+	if (input->_config->algo != 0)
+		return (-1);
+	else if (ft_strncmp(str, "--simple", 9) == 0)
+		input->_config->algo = 1;
+	else if (ft_strncmp(str, "--medium", 9) == 0)
+		input->_config->algo = 2;
+	else if (ft_strncmp(str, "--complex", 10) == 0)
+		input->_config->algo = 3;
+	else if (ft_strncmp(str, "--adaptive", 11) == 0)
+		input->_config->algo = 4;
+	return (0);
+}
+
 int	input_validate_nbr(char const *str)
 {
 	int	i;
