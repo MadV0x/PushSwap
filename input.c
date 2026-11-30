@@ -13,6 +13,7 @@
 #include "input.h"
 #include "config.h"
 #include "stack.h"
+#include "split_extra.h"
 #include "libft.h"
 #include <stdlib.h>
 
@@ -84,18 +85,11 @@ int	input_numbers(t_input *input, char const *str)
 	res = ft_split(str, ' ');
 	if (!res)
 		return (-1);
-	i = 0;
-	while (res[i])
-		i++;
+	i = split_len(res) - 1;
 	err = 0;
-	i -= 1;
-	while (i >= 0 && err != -1)
-	{
-		err = input_one_number(input, res[i]);
-		free(res[i]);
-		i--;
-	}
-	free(res);
+	while (err != -1 && i >= 0)
+		err = input_one_number(input, res[i--]);
+	split_destroy(res);
 	if (err == -1)
 		return (-1);
 	return (0);
