@@ -19,8 +19,9 @@ LDFLAGS = -L$(LIBFT_DIR) -lft
 SRCS = main.c stack.c operations_swap.c operations_push.c operations_rotate.c config.c
 SRCS += operations_reverse_rotate.c sort_bubble.c sort_chunk.c stack_extra.c input.c
 SRCS += input_validate.c error_handling.c split_extra.c compute_disorder.c sort_radix.c
-SRCS += config_extra.c
+SRCS += config_extra.c bench.c
 HEADER = stack.h operations.h config.h input.h error_handling.h split_extra.h
+HEADER += bench.h
 OBJS = $(SRCS:%.c=%.o)
 
 all: $(NAME)

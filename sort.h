@@ -16,7 +16,7 @@
 # include "stack.h"
 # include "config.h"
 
-int		compute_disorder(t_stack *stack_a);
+char		*compute_disorder(t_stack *stack_a);
 void	sort_bubble(t_stack *stack_a, t_stack *stack_b, t_config *config);
 void	sort_chunk(t_stack *a, t_stack *b, t_config *cfg);
 void	sort_radix(t_stack *a, t_stack *b, t_config *cfg);

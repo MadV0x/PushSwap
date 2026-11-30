@@ -45,9 +45,9 @@ void	print_bench(t_config *cfg)
 	print_disorder();
 	print_strategy(cfg->algo);
 	print_total_ops(cfg);
-	ft_putstr_fd("[bench] ");
+	ft_putstr_fd("[bench] ", 2);
 	conf_print_counters_part_1(cfg, 2);
-	ft_putstr_fd("\n[bench] ");
+	ft_putstr_fd("\n[bench] ", 2);
 	conf_print_counters_part_2(cfg, 2);
 	ft_putchar_fd('\n', 2);
 }

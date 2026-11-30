@@ -13,7 +13,7 @@
 #include "stack.h"
 #include "libft.h"
 
-int	compute_disorder(t_stack *stack_a)
+char	*compute_disorder(t_stack *stack_a)
 {
 	unsigned long	i;
 	unsigned long	j;
