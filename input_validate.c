@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:06:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 13:13:49 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/11/30 13:33:47 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,16 @@ int	input_validate_nbr(char const *str)
 	int	i;
 
 	i = 0;
-	while (str[i++])
-		if (str[i] != '+' || str[i] != '-')
-			if (!(str[i] >= '0' && str[i] <= '9'))
-				return (0);
+	if (!str || !str[0])
+		return (0);
+	if (str[i] == '+' || str[i] == '-')
+		i++;
+	while (str[i])
+	{
+		if (!ft_isdigit(str[i]))
+			return (0);
+		i++;
+	}
 	return (1);
 }
 
@@ -39,11 +45,11 @@ int	input_one_number(t_input *input, char const *str)
 {
 	int	nbr;
 
-	// if (!input_validate_nbr(str))
-	// 	return (-1);
+	if (!input_validate_nbr(str))
+		return (-1);
 	nbr = ft_atoi(str);
-	// if ((nbr > 2147483647) || (nbr < -2147483648))
-	// 	return (-1);
+	if ((nbr > 2147483647) || (nbr < -2147483648))
+		return (-1);
 	stack_push(input->stack_a, nbr);
 	return (0);
 }
