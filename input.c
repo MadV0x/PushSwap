@@ -48,10 +48,12 @@ t_input	*input_create(void)
 	t_input	*ret;
 
 	ret = malloc(sizeof(t_input));
+	if (!ret)
+		return (0);
 	ret->_config = conf_create();
 	ret->stack_a = stack_create();
 	ret->stack_b = stack_create();
-	if (!ret || !ret->_config || !ret->stack_a || !ret->stack_b)
+	if (!ret->_config || !ret->stack_a || !ret->stack_b)
 	{
 		input_destroy(ret);
 		return (0);
