@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 18:47:54 by artmeuni          #+#    #+#             */
-/*   Updated: 2026/12/01 09:33:45 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 18:01:44 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,3 @@ void	sort_radix(t_stack *a, t_stack *b, t_config *cfg)
 		exp *= 2;
 	}
 }
-

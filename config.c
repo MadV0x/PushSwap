@@ -6,13 +6,12 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:07:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/12/01 09:03:19 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 15:40:12 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "config.h"
 #include "libft.h"
-#include <stddef.h>
 #include <stdlib.h>
 
 static size_t	op_to_idx(char const *op_code)
@@ -63,7 +62,9 @@ t_config	*conf_create(void)
 		free(ret);
 		return (0);
 	}
-	ret->disorder = 0;
+	ret->is_bench = 0;
+	ret->algo = 0;
+	ret->disorder = NULL;
 	return (ret);
 }
 

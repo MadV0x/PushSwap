@@ -6,13 +6,12 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:08:05 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/12/01 09:39:41 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 16:24:43 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "input.h"
 #include "config.h"
-#include "stack.h"
 #include "split_extra.h"
 #include "sort.h"
 #include "libft.h"

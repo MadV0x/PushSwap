@@ -6,12 +6,11 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:07:10 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/12/01 09:34:39 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 15:40:39 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "stack.h"
-#include <stddef.h>
 #include <stdlib.h>
 
 int	stack_is_sorted_asc(t_stack const *stack)
@@ -62,18 +61,17 @@ void	stack_index(t_stack *a)
 	i = 0;
 	while (i < (int)a->_len)
 	{
+		j = 0;
 		rank = 0;
-		j = -1;
-		while (++j < (int)a->_len)
+		while (j < (int)a->_len)
 		{
 			if (a->_data[j] < a->_data[i])
 				rank++;
 			j++;
 		}
-		ranks[i] = rank;
-		i++;
+		ranks[i++] = rank;
 	}
-	while (i-- >= 0)
+	while (--i >= 0)
 		a->_data[i] = ranks[i];
 	free(ranks);
 }

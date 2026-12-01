@@ -6,14 +6,12 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:06:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/12/01 09:47:12 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 17:19:10 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "input.h"
 #include "libft.h"
-#include "stack.h"
-#include "config.h"
 #include "sort.h"
 
 int	input_flag(t_input *input, char const *str)
@@ -46,10 +44,12 @@ int	input_validate_nbr(char const *str)
 	int	i;
 
 	i = 0;
-	if (!str || !str[0])
+	if (!str || !str[i])
 		return (0);
 	if (str[i] == '+' || str[i] == '-')
 		i++;
+	if (!str[i])
+		return (0);
 	while (str[i])
 	{
 		if (!ft_isdigit(str[i]))
@@ -59,54 +59,45 @@ int	input_validate_nbr(char const *str)
 	return (1);
 }
 
+long	ft_atol(const char *str)
+{
+	long	res;
+	int		sign;
+	int		i;
+
+	res = 0;
+	sign = 1;
+	i = 0;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign = -1;
+		i++;
+	}
+	while (str[i] == '0')
+		i++;
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		res = res * 10 + (str[i] - '0');
+		if ((sign == 1 && res > 2147483647)
+			|| (sign == -1 && res > 2147483648))
+			return (2147483649);
+		i++;
+	}
+	return (res * sign);
+}
+
 int	input_one_number(t_input *input, char const *str)
 {
-	int	nbr;
+	long	nbr;
 
 	if (!input_validate_nbr(str))
 		return (-1);
-	nbr = ft_atoi(str);
-	if ((nbr > 2147483647) || (nbr < -2147483648))
+	nbr = ft_atol(str);
+	if (nbr > 2147483647 || nbr < -2147483648)
 		return (-1);
-	if (stack_contains(input->stack_a, nbr))
+	if (stack_contains(input->stack_a, (int)nbr))
 		return (-1);
-	stack_push(input->stack_a, nbr);
+	stack_push(input->stack_a, (int)nbr);
 	return (0);
 }
-
-void	treat_input(t_input *input)
-{
-	if (stack_is_sorted_asc(input->stack_a))
-		return ;
-	if (input->_config->algo == 1)
-		sort_bubble(input->stack_a, input->stack_b, input->_config);
-	else if (input->_config->algo == 2)
-		sort_chunk(input->stack_a, input->stack_b, input->_config);
-	else if (input->_config->algo == 3)
-		sort_radix(input->stack_a, input->stack_b, input->_config);
-	else if (input->_config->algo == 4 || input->_config->algo == 0)
-		adaptative(input);
-}
-
-void	adaptative(t_input *input)
-{
-	int	disorder;
-
-	disorder = ft_atoi(input->_config->disorder);
-	if (disorder < 20)
-	{
-		sort_bubble(input->stack_a, input->stack_b, input->_config);
-		input->_config->algo = 5;
-	}
-	else if (disorder < 50)
-	{
-		sort_chunk(input->stack_a, input->stack_b, input->_config);
-		input->_config->algo = 6;
-	}
-	else
-	{
-		sort_radix(input->stack_a, input->stack_b, input->_config);
-		input->_config->algo = 7;
-	}
-}
-

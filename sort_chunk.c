@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:28:16 by artmeuni          #+#    #+#             */
-/*   Updated: 2026/12/01 09:33:35 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 17:23:49 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,4 +83,3 @@ void	sort_chunk(t_stack *a, t_stack *b, t_config *cfg)
 	push_chunks(a, b, cfg, range);
 	push_back_sorted(a, b, cfg);
 }
-
