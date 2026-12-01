@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:08:25 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/12/01 08:54:33 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 23:54:08 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,16 +21,16 @@ static int	push(t_stack *into, t_stack *from)
 	return (0);
 }
 
-void	pa(t_stack *stack_a, t_stack *stack_b, t_config *config)
+void	pa(t_stack *a, t_stack *b, t_config *config)
 {
-	if (push(stack_a, stack_b) == -1)
+	if (push(a, b) == -1)
 		return ;
 	conf_add_op(config, "pa");
 }
 
-void	pb(t_stack *stack_a, t_stack *stack_b, t_config *config)
+void	pb(t_stack *a, t_stack *b, t_config *config)
 {
-	if (push(stack_b, stack_a) == -1)
+	if (push(b, a) == -1)
 		return ;
 	conf_add_op(config, "pb");
 }

@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:40:41 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/12/01 09:02:31 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 23:53:43 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,9 +44,9 @@ void	rrb(t_stack *stack, t_config *config)
 	conf_add_op(config, "rb");
 }
 
-void	rrr(t_stack *stack_a, t_stack *stack_b, t_config *config)
+void	rrr(t_stack *a, t_stack *b, t_config *config)
 {
-	if (rrotate(stack_a) == -1 && rrotate(stack_b) == -1)
+	if (rrotate(a) == -1 && rrotate(b) == -1)
 		return ;
 	conf_add_op(config, "rr");
 }

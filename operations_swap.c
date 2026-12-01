@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:57:11 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/12/01 08:54:55 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 23:53:06 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,13 +44,13 @@ void	sb(t_stack *stack, t_config *config)
 	conf_add_op(config, "sb");
 }
 
-void	ss(t_stack *stack_a, t_stack *stack_b, t_config *config)
+void	ss(t_stack *a, t_stack *b, t_config *config)
 {
 	int	ret_a;
 	int	ret_b;
 
-	ret_a = swap(stack_a);
-	ret_b = swap(stack_b);
+	ret_a = swap(a);
+	ret_b = swap(b);
 	if (ret_a == -1 && ret_b == -1)
 		return ;
 	conf_add_op(config, "ss");

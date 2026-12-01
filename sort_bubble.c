@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_bubble.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:07:26 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/29 19:07:29 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 23:52:36 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,22 +22,22 @@ static void	swap_if_needed(t_stack *stack, t_config *config)
 		sa(stack, config);
 }
 
-void	sort_bubble(t_stack *stack_a, t_stack *stack_b, t_config *config)
+void	sort_bubble(t_stack *a, t_stack *b, t_config *config)
 {
 	int	done;
 
 	done = 0;
 	while (!done)
 	{
-		while (stack_len(stack_a) > 1)
+		while (stack_len(a) > 1)
 		{
-			swap_if_needed(stack_a, config);
-			if (stack_len(stack_a) == 2)
+			swap_if_needed(a, config);
+			if (stack_len(a) == 2)
 				break ;
-			pb(stack_a, stack_b, config);
+			pb(a, b, config);
 		}
-		while (stack_len(stack_b) > 0)
-			pa(stack_a, stack_b, config);
-		done = stack_is_sorted_asc(stack_a);
+		while (stack_len(b) > 0)
+			pa(a, b, config);
+		done = stack_is_sorted_asc(a);
 	}
 }
