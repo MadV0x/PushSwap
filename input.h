@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:06:37 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 17:34:52 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:47:48 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,9 @@ typedef struct s_input
 t_input	*input_parse(int argc, char *argv[]);
 
 t_input	*input_create(void);
-void	input_destroy(t_input *input);
+void	input_free(t_input *input);
+void	treat_input(t_input *input);
+void	adaptative(t_input *input);
 
 int		input_flag(t_input *input, char const *str);
 int		input_numbers(t_input *input, char const *str);

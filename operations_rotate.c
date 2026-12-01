@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   operations_rotate.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:06:48 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/27 13:06:50 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:02:25 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "config.h"
-#include "operations.h"
 #include "stack.h"
 
 static int	rotate(t_stack *stack)
@@ -28,7 +27,7 @@ static int	rotate(t_stack *stack)
 	stack_push(stack, top);
 	while (stack_len(tmp) > 0)
 		stack_push(stack, stack_pop(tmp));
-	stack_destroy(tmp);
+	stack_free(tmp);
 	return (0);
 }
 

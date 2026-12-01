@@ -6,13 +6,12 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:06:33 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 21:19:10 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:04:04 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bench.h"
 #include "input.h"
-#include "sort.h"
 #include "error_handling.h"
 
 int	main(int argc, char *argv[])
@@ -24,15 +23,8 @@ int	main(int argc, char *argv[])
 	input = input_parse(argc - 1, argv + 1);
 	if (!input)
 		return (error_handling());
-	if (input->_config->algo == 1)
-		sort_bubble(input->stack_a, input->stack_b, input->_config);
-	if (input->_config->algo == 2)
-		sort_chunk(input->stack_a, input->stack_b, input->_config);
-	if (input->_config->algo == 3)
-		sort_radix(input->stack_a, input->stack_b, input->_config);
-	if (input->_config->algo == 4 || input->_config->algo == 0)
-		sort_chunk(input->stack_a, input->stack_b, input->_config);
+	treat_input(input);
 	print_bench(input->_config);
-	input_destroy(input);
+	input_free(input);
 	return (0);
 }

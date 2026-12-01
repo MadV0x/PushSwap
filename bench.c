@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 19:08:37 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 21:26:56 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:45:14 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,12 @@ static void	print_strategy(int algo)
 		ft_putendl_fd("[bench] strategy: Medium", 2);
 	else if (algo == 3)
 		ft_putendl_fd("[bench] strategy: Complex", 2);
+	else if (algo == 5)
+		ft_putendl_fd("[bench] strategy: Simple (Adaptative auto)", 2);
+	else if (algo == 6)
+		ft_putendl_fd("[bench] strategy: Medium (Adaptative auto)", 2);
+	else if (algo == 7)
+		ft_putendl_fd("[bench] strategy: Complex (Adaptative auto)", 2);
 }
 
 static void	print_total_ops(t_config *cfg)

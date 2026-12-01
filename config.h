@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:06:17 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 21:18:17 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:03:16 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,6 @@ void		conf_print_counters_part_1(t_config *cfg, int fd);
 void		conf_print_counters_part_2(t_config *cfg, int fd);
 
 t_config	*conf_create(void);
-void		conf_destroy(t_config *config);
+void		conf_free(t_config *config);
 
 #endif

@@ -3,14 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   operations_push.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:08:25 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/27 13:08:28 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 08:54:33 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "operations.h"
 #include "stack.h"
 #include "config.h"
 

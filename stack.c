@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:56:51 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/26 16:56:53 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:28:09 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ t_stack	*stack_create(void)
 	return (ret);
 }
 
-void	stack_destroy(t_stack *stack)
+void	stack_free(t_stack *stack)
 {
 	if (!stack)
 		return ;
@@ -52,7 +52,7 @@ int	stack_push(t_stack *stack, int value)
 		new_data = malloc(stack->_cap * sizeof(int));
 		if (!new_data)
 		{
-			stack_destroy(stack);
+			stack_free(stack);
 			return (-1);
 		}
 		idx = 0;

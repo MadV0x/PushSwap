@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ahamdi-c <ahamdi-c@student.42lyon.fr>      +#+  +:+       +#+        */
+/*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:57:03 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/26 16:57:05 by ahamdi-c         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:33:05 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,10 @@ typedef struct s_stack
 }	t_stack;
 
 t_stack	*stack_create(void);
-void	stack_destroy(t_stack *stack);
+void	stack_index(t_stack *a);
+void	stack_free(t_stack *stack);
 
-/* 
+/*
 * The function may fails since it involves a memory
 * allocation. Therefore the return value must be checked
 * against the value '-1', otherwise the program is at

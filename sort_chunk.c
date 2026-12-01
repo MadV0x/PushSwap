@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:28:16 by artmeuni          #+#    #+#             */
-/*   Updated: 2026/11/30 19:09:06 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:33:35 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 #include "operations.h"
 #include "config.h"
 
-static unsigned long	find_max_index(t_stack *b)
+static int	find_max_idx(t_stack *b)
 {
-	unsigned long	i;
-	unsigned long	max_idx;
+	int	i;
+	int	max_idx;
 
 	i = 0;
 	max_idx = 0;
-	while (i < stack_len(b))
+	while (i < (int)stack_len(b))
 	{
 		if (stack_at(b, i) > stack_at(b, max_idx))
 			max_idx = i;
@@ -30,24 +30,20 @@ static unsigned long	find_max_index(t_stack *b)
 	return (max_idx);
 }
 
-static void	push_chunks_to_b(t_stack *a, t_stack *b, t_config *cfg, int range)
+static void	push_chunks(t_stack *a, t_stack *b, t_config *cfg, int range)
 {
-	unsigned long	i;
-	unsigned long	top_val;
+	int	i;
+	int	top;
 
 	i = 0;
 	while (stack_len(a) > 0)
 	{
-		top_val = stack_at(a, stack_len(a) - 1);
-		if (top_val <= i)
+		top = stack_at(a, stack_len(a) - 1);
+		if (top <= i + range)
 		{
 			pb(a, b, cfg);
-			rb(b, cfg);
-			i++;
-		}
-		else if (top_val <= i + range)
-		{
-			pb(a, b, cfg);
+			if (top <= i)
+				rb(b, cfg);
 			i++;
 		}
 		else
@@ -55,25 +51,36 @@ static void	push_chunks_to_b(t_stack *a, t_stack *b, t_config *cfg, int range)
 	}
 }
 
-void	sort_chunk(t_stack *a, t_stack *b, t_config *cfg)
+static void	push_back_sorted(t_stack *a, t_stack *b, t_config *cfg)
 {
-	unsigned long	range;
-	unsigned long	max_idx;
+	int	max_idx;
+	int	len;
 
-	if (stack_len(a) <= 100)
-		range = 15;
-	else
-		range = 35;
-	push_chunks_to_b(a, b, cfg, range);
 	while (stack_len(b) > 0)
 	{
-		max_idx = find_max_index(b);
-		if (max_idx >= stack_len(b) / 2)
-			while (find_max_index(b) != stack_len(b) - 1)
+		len = stack_len(b);
+		max_idx = find_max_idx(b);
+		if (max_idx >= len / 2)
+			while (max_idx++ < len - 1)
 				rb(b, cfg);
 		else
-			while (find_max_index(b) != stack_len(b) - 1)
+			while (max_idx-- >= 0)
 				rrb(b, cfg);
 		pa(a, b, cfg);
 	}
 }
+
+void	sort_chunk(t_stack *a, t_stack *b, t_config *cfg)
+{
+	int	range;
+
+	stack_index(a);
+	range = 20;
+	if (stack_len(a) > 100)
+		range = 40;
+	if (stack_len(a) > 500)
+		range = 100;
+	push_chunks(a, b, cfg, range);
+	push_back_sorted(a, b, cfg);
+}
+

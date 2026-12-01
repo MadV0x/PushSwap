@@ -6,14 +6,14 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:54:50 by artmeuni          #+#    #+#             */
-/*   Updated: 2026/11/30 20:54:53 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:00:17 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef SPLIT_EXTRA_H
 # define SPLIT_EXTRA_H
 
-int	split_len(char **tab);
-void	split_destroy(char **tab);
+int		split_len(char **tab);
+void	split_free(char **tab);
 
 #endif

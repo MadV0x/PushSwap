@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 20:54:43 by artmeuni          #+#    #+#             */
-/*   Updated: 2026/11/30 20:54:46 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:00:23 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	split_len(char **tab)
 	return (i);
 }
 
-void	split_destroy(char **tab)
+void	split_free(char **tab)
 {
 	int	i;
 

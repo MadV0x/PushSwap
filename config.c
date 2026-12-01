@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 13:07:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 21:18:49 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:03:19 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ t_config	*conf_create(void)
 	return (ret);
 }
 
-void	conf_destroy(t_config *config)
+void	conf_free(t_config *config)
 {
 	if (!config)
 		return ;

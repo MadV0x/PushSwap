@@ -6,7 +6,7 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:08:05 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 21:23:51 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:39:41 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ t_input	*input_parse(int argc, char *argv[])
 	}
 	if (err == -1)
 	{
-		input_destroy(ret);
+		input_free(ret);
 		return (0);
 	}
 	ret->_config->disorder = compute_disorder(ret->stack_a);
@@ -57,19 +57,19 @@ t_input	*input_create(void)
 	ret->stack_b = stack_create();
 	if (!ret->_config || !ret->stack_a || !ret->stack_b)
 	{
-		input_destroy(ret);
+		input_free(ret);
 		return (0);
 	}
 	return (ret);
 }
 
-void	input_destroy(t_input *input)
+void	input_free(t_input *input)
 {
 	if (!input)
 		return ;
-	conf_destroy(input->_config);
-	stack_destroy(input->stack_a);
-	stack_destroy(input->stack_b);
+	conf_free(input->_config);
+	stack_free(input->stack_a);
+	stack_free(input->stack_b);
 	free(input);
 }
 
@@ -86,7 +86,7 @@ int	input_numbers(t_input *input, char const *str)
 	err = 0;
 	while (err != -1 && i >= 0)
 		err = input_one_number(input, res[i--]);
-	split_destroy(res);
+	split_free(res);
 	if (err == -1)
 		return (-1);
 	return (0);

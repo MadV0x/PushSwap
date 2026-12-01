@@ -6,13 +6,15 @@
 /*   By: artmeuni <artmeuni@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 19:06:19 by ahamdi-c          #+#    #+#             */
-/*   Updated: 2026/11/30 21:28:27 by artmeuni         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:47:12 by artmeuni         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "input.h"
 #include "libft.h"
 #include "stack.h"
+#include "config.h"
+#include "sort.h"
 
 int	input_flag(t_input *input, char const *str)
 {
@@ -71,3 +73,40 @@ int	input_one_number(t_input *input, char const *str)
 	stack_push(input->stack_a, nbr);
 	return (0);
 }
+
+void	treat_input(t_input *input)
+{
+	if (stack_is_sorted_asc(input->stack_a))
+		return ;
+	if (input->_config->algo == 1)
+		sort_bubble(input->stack_a, input->stack_b, input->_config);
+	else if (input->_config->algo == 2)
+		sort_chunk(input->stack_a, input->stack_b, input->_config);
+	else if (input->_config->algo == 3)
+		sort_radix(input->stack_a, input->stack_b, input->_config);
+	else if (input->_config->algo == 4 || input->_config->algo == 0)
+		adaptative(input);
+}
+
+void	adaptative(t_input *input)
+{
+	int	disorder;
+
+	disorder = ft_atoi(input->_config->disorder);
+	if (disorder < 20)
+	{
+		sort_bubble(input->stack_a, input->stack_b, input->_config);
+		input->_config->algo = 5;
+	}
+	else if (disorder < 50)
+	{
+		sort_chunk(input->stack_a, input->stack_b, input->_config);
+		input->_config->algo = 6;
+	}
+	else
+	{
+		sort_radix(input->stack_a, input->stack_b, input->_config);
+		input->_config->algo = 7;
+	}
+}
+
