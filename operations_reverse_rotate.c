@@ -11,22 +11,24 @@
 /* ************************************************************************** */
 
 #include "operations.h"
+#include "stack.h"
+#include <stddef.h>
 
 static int	rrotate(t_stack *stack)
 {
-	t_stack	*tmp;
-	int		last;
+	int	last;
+	size_t	idx;
 
 	if (stack_len(stack) < 2)
 		return (-1);
-	tmp = stack_create();
-	while (stack_len(stack) > 1)
-		stack_push(tmp, stack_pop(stack));
-	last = stack_pop(stack);
-	while (stack_len(tmp) > 0)
-		stack_push(stack, stack_pop(tmp));
-	stack_push(stack, last);
-	stack_free(tmp);
+	last = stack->_data[0];
+	idx = 0;
+	while ((idx + 1) < stack_len(stack))
+	{
+		stack->_data[idx] = stack->_data[idx + 1];
+		idx += 1;
+	}
+	stack->_data[idx + 1] = last;
 	return (0);
 }
 
