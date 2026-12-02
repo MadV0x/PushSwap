@@ -34,10 +34,7 @@ static void	swap_if_needed_b(t_stack *stack, t_config *config)
 
 void	sort_bubble(t_stack *a, t_stack *b, t_config *config)
 {
-	int	done;
-
-	done = 0;
-	while (!done)
+	while (!stack_is_sorted_asc(a))
 	{
 		while (stack_len(a) > 1)
 		{
@@ -53,6 +50,5 @@ void	sort_bubble(t_stack *a, t_stack *b, t_config *config)
 			pa(a, b, config);
 			swap_if_needed(a, config);
 		}
-		done = stack_is_sorted_asc(a);
 	}
 }
