@@ -14,12 +14,22 @@
 #include "operations.h"
 #include "config.h"
 
-// Asume stack len is a least 2 !!!
 static void	swap_if_needed(t_stack *stack, t_config *config)
 {
+	if (stack_len(stack) < 2)
+		return ;
 	if (stack_at(stack, stack_len(stack) - 1)
 		> stack_at(stack, stack_len(stack) - 2))
 		sa(stack, config);
+}
+
+static void	swap_if_needed_b(t_stack *stack, t_config *config)
+{
+	if (stack_len(stack) < 2)
+		return ;
+	if (stack_at(stack, stack_len(stack) - 1)
+		< stack_at(stack, stack_len(stack) - 2))
+		sb(stack, config);
 }
 
 void	sort_bubble(t_stack *a, t_stack *b, t_config *config)
@@ -35,9 +45,14 @@ void	sort_bubble(t_stack *a, t_stack *b, t_config *config)
 			if (stack_len(a) == 2)
 				break ;
 			pb(a, b, config);
+			swap_if_needed_b(b, config);
 		}
 		while (stack_len(b) > 0)
+		{
+			swap_if_needed_b(b, config);
 			pa(a, b, config);
+			swap_if_needed(a, config);
+		}
 		done = stack_is_sorted_asc(a);
 	}
 }
