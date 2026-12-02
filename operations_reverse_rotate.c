@@ -36,19 +36,24 @@ void	rra(t_stack *stack, t_config *config)
 {
 	if (rrotate(stack) == -1)
 		return ;
-	conf_add_op(config, "ra");
+	conf_add_op(config, "rra");
 }
 
 void	rrb(t_stack *stack, t_config *config)
 {
 	if (rrotate(stack) == -1)
 		return ;
-	conf_add_op(config, "rb");
+	conf_add_op(config, "rrb");
 }
 
 void	rrr(t_stack *a, t_stack *b, t_config *config)
 {
-	if (rrotate(a) == -1 && rrotate(b) == -1)
+	int	res_rra;
+	int	res_rrb;
+
+	res_rra = rrotate(a);
+	res_rrb = rrotate(b);
+	if (res_rra == -1 && res_rrb == -1)
 		return ;
-	conf_add_op(config, "rr");
+	conf_add_op(config, "rrr");
 }
