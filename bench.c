@@ -24,11 +24,11 @@ static void	print_disorder(t_config *cfg)
 static void	print_strategy(int algo)
 {
 	if (algo == 1)
-		ft_putendl_fd("[bench] strategy: Simple", 2);
+		ft_putendl_fd("[bench] strategy: Simple / O(n\xC2\xB2)", 2);
 	else if (algo == 2)
-		ft_putendl_fd("[bench] strategy: Medium", 2);
+		ft_putendl_fd("[bench] strategy: Medium / O(n\xE2\x88\x9An)", 2);
 	else if (algo == 3)
-		ft_putendl_fd("[bench] strategy: Complex", 2);
+		ft_putendl_fd("[bench] strategy: Complex / O(n log n)", 2);
 	else if (algo == 0 || algo == 4 || algo == 5)
 		ft_putendl_fd("[bench] strategy: Adaptive / O(n\xC2\xB2)", 2);
 	else if (algo == 6)
