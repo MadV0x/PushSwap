@@ -107,6 +107,15 @@ Before running the medium and complex algorithms, our program applies **index co
 
 ---
 
+## Learner's Contribution
+
+| Learner | Contribution |
+| :--- | :--- |
+| ahamdi-c | Benchmark mode, Stack data structure, Operations, Simple strategy |
+| artmeuni | Medium and Complex strategy, Argument parsing and treatment |
+
+---
+
 ## ⚙️ Resources
 
 ### 🧪 Testing tools
